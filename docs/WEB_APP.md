@@ -52,7 +52,7 @@ nothing about extraction quality.
 | `POST /api/cases` | Multipart `purchase_order`, `invoice`, `receipts` (1 to 3), optional `name`; runs revision 1 |
 | `GET /api/cases/{id}` | The case as the page shows it |
 | `POST /api/cases/{id}/documents` | Multipart `file`, `action` (`add_receipt` or `replace_invoice`), `expected_revision`, `staff`, `reason`, `confirmed`; runs a new revision |
-| `POST /api/cases/{id}/retry` | Rerun a blocked or interrupted revision |
+| `POST /api/cases/{id}/retry` | Rerun a blocked/interrupted run, or create a preserved new revision for an eligible incomplete extraction |
 | `GET /api/cases/{id}/documents/{document_id}/file` | The archived upload |
 
 Refusals from the service (stale revision, unconfirmed change, repeated file,
@@ -86,7 +86,11 @@ Open a case paused for `evidence_unverified`, click **Verify scanned fields**, a
 
 The API exposes `GET /api/cases/{id}/scan-review` and `POST /api/cases/{id}/scan-review`. Stale revisions and unconfirmed packets are rejected.
 
-## Integration checks (November 22, 2026)
+## Current verification
+
+See [December 3 verification](FINAL_VERIFICATION.md): 400 tests passed locally and in Docker; live text-PDF scenarios passed using `extract-v5`. Extraction-only retries preserve failed revisions and do not override review findings.
+
+## Historical integration checks (November 22, 2026)
 
 - Full automated suite: 395 passed.
 - Browser sample correction: unsupported amount $85 → $34 → $0; revision 3 persisted after refresh, with the original invoice retained as replaced.

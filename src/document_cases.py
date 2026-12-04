@@ -169,12 +169,35 @@ async def change_documents(store, case_id, request, base, archive, runner):
     return await _execute(store, record, version, runner)
 
 
+def can_retry_extraction(state):
+    """Re-read missing/failed extraction only; never waive a review decision."""
+    issues = state.get('issues', [])
+    return (state.get('status') == 'needs_correction'
+            and state.get('stages') == ['extract']
+            and not state.get('reconciliation')
+            and bool(issues)
+            and all(i.get('owner') == 'extract' and i.get('code') in {
+                'missing_value', 'po_link_unresolved', 'extraction_failed'
+            } for i in issues)
+            and not any(i.get('code') == 'evidence_unverified'
+                        for i in state.get('extraction_notices', [])))
+
+
 async def retry_documents(store, case_id, expected_revision, runner):
     version, record = store.load(case_id)
     if record.get('kind') != 'document_case' or record['state']['revision'] != expected_revision:
         raise ValueError('Wrong workflow or stale revision')
-    if record['state']['status'] not in {'running','blocked'}:
-        raise ValueError('Only interrupted or blocked runs can be retried')
-    record['state'] = initial_state(case_id, expected_revision)
+    extraction_retry = can_retry_extraction(record['state'])
+    if record['state']['status'] not in {'running','blocked'} and not extraction_retry:
+        raise ValueError('Only interrupted, blocked or incomplete extraction runs can be retried')
+    revision = expected_revision
+    if extraction_retry:
+        record['history'].append({'state':deepcopy(record['state']),
+                                  'active_document_ids':list(record['active_document_ids'])})
+        revision += 1
+        record.setdefault('retry_events', []).append({
+            'kind':'extraction_retry', 'previous_revision':expected_revision,
+            'new_revision':revision, 'recorded_at':now()})
+    record['state'] = initial_state(case_id, revision)
     version = store.save(record, version)
     return await _execute(store, record, version, runner)

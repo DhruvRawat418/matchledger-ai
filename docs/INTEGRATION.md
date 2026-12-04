@@ -1,4 +1,6 @@
-# Integration branch — November 19, 2026
+# Integration history — November 19, 2026
+
+**Historical integration notes.** For current setup and completion status, use [README](../README.md), [architecture](ARCHITECTURE.md), and [December 3 verification](FINAL_VERIFICATION.md). The dashboard, scan verification, source-change workflow and Docker setup described as pending below have since been integrated and tested. Other limitations must be checked against the current guides.
 
 This branch combines Dhruv's orchestration, Matthew's reconciliation reliability,
 Abdullah's extraction, Jijuan's matching, and the shared evaluation cases.
@@ -54,7 +56,7 @@ For your own documents, copy the manifest and update its metadata. File paths
 are relative to the manifest file. Use fresh case IDs and correct revision numbers.
 The upload command writes a state snapshot. For saved SQLite cases and explicit
 source replacement, use [the document-resolution commands](DOCUMENT_RESOLUTION.md);
-GUI correction controls are still pending.
+the current [GUI](WEB_APP.md) also supports receipt addition and invoice replacement.
 
 ## Integration changes
 

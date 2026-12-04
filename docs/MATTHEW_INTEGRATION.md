@@ -1,5 +1,8 @@
 # Matthew's reconciliation integration
 
+> Component/history note: current integrated behavior and known boundaries are described in [Architecture](ARCHITECTURE.md) and [Final verification](FINAL_VERIFICATION.md). In particular, validated non-exact matches can proceed to reconciliation; older exact-only statements describe the original component.
+
+
 ## Contribution provenance
 
 Matthew Suruadji supplied `multiagent-procurement-reconciliation.zip`. His engine

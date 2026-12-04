@@ -4,6 +4,7 @@ Display only: every number and sentence comes from the saved state. Nothing is
 recalculated here, and a value the backend left empty stays empty (None).
 """
 import re
+from src.document_cases import can_retry_extraction
 
 STATUS_LABELS = {'ready_for_human_review': 'Checks passed', 'needs_correction': 'Needs attention',
                  'blocked': 'Blocked', 'running': 'Running', 'stopped': 'Stopped'}
@@ -150,4 +151,4 @@ def case_view(record):
             'actions': {'verify_scans': state['status'] == 'needs_correction' and any(n.get('code') == 'evidence_unverified' for n in state.get('extraction_notices', [])),
                         'add_receipt': idle and kinds.count('receipt') < 3,
                         'replace_invoice': idle and invoice_id is not None, 'active_invoice_id': invoice_id,
-                        'retry': state['status'] in {'running', 'blocked'} and not rec}}
+                        'retry': (state['status'] in {'running', 'blocked'} and not rec) or can_retry_extraction(state)}}

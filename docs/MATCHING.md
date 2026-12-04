@@ -1,5 +1,8 @@
 # Matching agent (Jijuan)
 
+> Component/history note: current integrated behavior and known boundaries are described in [Architecture](ARCHITECTURE.md) and [Final verification](FINAL_VERIFICATION.md). In particular, validated non-exact matches can proceed to reconciliation; older exact-only statements describe the original component.
+
+
 `src/matching.py` pairs every invoice/receipt line with a purchase-order line
 and returns one `MatchResult` per line, per the shared contracts. It
 implements the proposed worker interface from DATA_CONTRACTS:

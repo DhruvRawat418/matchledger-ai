@@ -138,3 +138,50 @@ def test_legacy_quantity_edit_cannot_bypass_archived_source_workflow(tmp_path):
                 'source_confirmation':'Test','confirmed':True})
         assert store.load('uploads-102') == before
     asyncio.run(check())
+
+
+def test_incomplete_extraction_retry_preserves_failed_revision_and_sources(tmp_path):
+    from src.web.views import case_view
+    store,archive,out,runner,calls,manifest,request = setup(tmp_path)
+    async def incomplete(data):
+        state = initial_state(data['case_id'], data['revision'])
+        state.update(status='needs_correction', stages=['extract'], issues=[
+            {'code':'missing_value','owner':'extract','document_id':data['documents'][0]['document_id']}])
+        return state
+    async def check():
+        failed = await start_documents(store,manifest,ROOT/'demo',archive,incomplete)
+        assert case_view(failed)['actions']['retry']
+        result = await retry_documents(store,'uploads-102',1,runner)
+        assert result['state']['revision'] == 2
+        assert result['state']['status'] == 'needs_correction'  # genuine price/delivery issues remain
+        assert result['state']['reconciliation']['amounts']['unsupported'] == '85.00'
+        assert result['history'][0]['state'] == failed['state']
+        assert result['uploads'] == failed['uploads']
+        assert result['retry_events'][0]['previous_revision'] == 1
+        before = store.load('uploads-102')
+        with pytest.raises(ValueError):
+            await retry_documents(store,'uploads-102',1,runner)
+        assert store.load('uploads-102') == before
+    asyncio.run(check())
+
+
+@pytest.mark.parametrize('code,owner', [('evidence_unverified','extract'),
+                                      ('instruction_like_text','extract'),
+                                      ('unresolved_match','match'),
+                                      ('quantity_mismatch','reconcile')])
+def test_retry_does_not_bypass_review(tmp_path, code, owner):
+    from src.web.views import case_view
+    store,archive,out,runner,calls,manifest,request = setup(tmp_path)
+    async def paused(data):
+        state = initial_state(data['case_id'],data['revision'])
+        state.update(status='needs_correction',stages=['extract'],issues=[{'code':code,'owner':owner}])
+        return state
+    async def check():
+        result = await start_documents(store,manifest,ROOT/'demo',archive,paused)
+        assert not case_view(result)['actions']['retry']
+        before = store.load('uploads-102')
+        with pytest.raises(ValueError):
+            await retry_documents(store,'uploads-102',1,runner)
+        assert store.load('uploads-102') == before
+        assert calls == []
+    asyncio.run(check())

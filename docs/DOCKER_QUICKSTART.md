@@ -18,14 +18,14 @@ If you already have `.env`, edit it; do not overwrite your existing keys. Otherw
 MATCHLEDGER_UI_MODE=live
 MATCHLEDGER_PROVIDER=openai
 MATCHLEDGER_MODEL=gpt-4.1-mini
-MATCHLEDGER_PROMPT=extract-v3
+MATCHLEDGER_PROMPT=extract-v5
 OPENAI_API_KEY=your-own-key
 ```
 
 Keep the key private. `.env` is excluded from Git and the Docker build. It is supplied to the container at runtime. Live calls require internet access and incur provider usage charges.
 
 ```bash
-docker compose up -d --force-recreate --wait
+docker compose up --build -d --force-recreate --wait
 ```
 
 Confirm the sidebar says **Live extraction**, then run a new clean case and the scan review check. To return to sample mode, set `MATCHLEDGER_UI_MODE=sample` in `.env` and recreate the container.
@@ -62,3 +62,7 @@ Port 8002 is bound to localhost for this single-operator app. If occupied, set `
 - Stop/start and restart preserved revision 3, totals, history and archived source PDFs.
 - Live extraction command inside Docker reached `ready_for_human_review`, with no issues, through all five stages. The web container is left in sample mode for the manual dashboard checklist.
 - A teammate still needs to repeat the setup on another computer; Intel/Windows execution was not tested here.
+
+## December 3 verification update
+
+The default prompt is now `extract-v5`. If an existing `.env` pins `extract-v3`, update that setting before rebuilding. See [final verification](FINAL_VERIFICATION.md) for the live test results, recovery behavior and scan limitations.

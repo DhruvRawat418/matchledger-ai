@@ -1,5 +1,8 @@
 # Reconciliation: requirements status and gaps
 
+> Component/history note: current integrated behavior and known boundaries are described in [Architecture](ARCHITECTURE.md) and [Final verification](FINAL_VERIFICATION.md). In particular, validated non-exact matches can proceed to reconciliation; older exact-only statements describe the original component.
+
+
 **This is a status note, not a contract.** The team's data standard is
 [`docs/DATA_CONTRACTS.md`](DATA_CONTRACTS.md) together with `src/contracts.py`.
 If this note disagrees with either of them, they win.

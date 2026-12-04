@@ -53,8 +53,32 @@ _V3 = _V2.replace(
     "   'A4 copy paper 500sheets'; quantity is '10'; unit is 'each'.\n"
     "   Keep the complete original row in evidence_text.")
 
-PROMPTS = {"extract-v1": _V1, "extract-v2": _V2, "extract-v3": _V3}
-DEFAULT_PROMPT_VERSION = "extract-v3"
+# v4: a live invoice description was incorrectly duplicated into sku, causing
+# the strict SKU conflict guard to reject the otherwise compatible PO line.
+_V4 = _V3.replace(
+    "   sku: the printed item code, or null if the row has none.",
+    "   sku: a separately identifiable printed item code, or null if none is shown.\n"
+    "   A product description is not also an SKU merely because it uses uppercase,\n"
+    "   underscores, hyphens or digits. Do not duplicate a description into sku.\n"
+    "   Use a code explicitly labelled SKU/item code or clearly separated from the\n"
+    "   description in the row layout. Preserve genuine codes exactly; if the\n"
+    "   distinction cannot be established from the document, use null.")
+
+# v5: explicitly distinguish the document's own header reference from a linked PO.
+_V5 = _V4.replace(
+    '6. document_type:',
+    "6. business_document_number: this document's own printed header identifier,\n"
+    "   including an identifier labelled Ref, Reference, No. or Number. On a\n"
+    "   purchase order this is its PO number; on an invoice its invoice number;\n"
+    "   on a receipt its delivery/receipt number. Copy the identifier only, not\n"
+    "   the date. This header field is independent of whether a line has an SKU.\n"
+    "   referenced_po_number is a different field: on an invoice or receipt it\n"
+    "   identifies the linked purchase order. Never substitute it for the\n"
+    "   invoice/receipt's own number. Use null if the own identifier is absent.\n"
+    '   document_type:')
+
+PROMPTS = {"extract-v1": _V1, "extract-v2": _V2, "extract-v3": _V3, "extract-v4": _V4, "extract-v5": _V5}
+DEFAULT_PROMPT_VERSION = "extract-v5"
 PROMPT_VERSION = DEFAULT_PROMPT_VERSION  # Kept for imports; use active_prompt().
 SYSTEM_PROMPT = PROMPTS[DEFAULT_PROMPT_VERSION]
 
