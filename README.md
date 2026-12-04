@@ -128,20 +128,4 @@ Automated tests use scripted model replies and deterministic fixtures; passing t
 
 ## Report and submission materials
 
-The team report is submitted separately on Canvas and is not included in the current repository files. Review the [AI-use disclosure](docs/AI_USE_DISCLOSURE.md). The team must confirm contributions and individual AI-tool details before submission. Each student still needs their own reflection; the [guide](docs/submission/INDIVIDUAL_REFLECTION_GUIDE.md) is not a completed personal statement.
-
-## Project guide
-
-| Location | Purpose |
-|---|---|
-| `src/graph.py`, `src/contracts.py` | Workflow routing and validated handoffs |
-| `src/extraction/` | Model adapters, versioned prompts, extraction checks and evaluation |
-| `src/matching.py`, `src/llm_matcher.py` | Deterministic and optional semantic matching |
-| `procurement_recon/`, `src/reconciliation_adapter.py` | Reconciliation engine and integration adapter |
-| `src/document_cases.py`, `src/case_store.py`, `src/scan_review.py` | Persistent revisions, document changes and scan review |
-| `src/web/` | Dashboard, API and source-document access |
-| `eval/`, `demo/` | Synthetic records, rendered documents and demo commands |
-| `tests/` | Automated regression checks |
-| `docs/evaluation/2026-12-03/` | Recorded synthetic evaluation evidence |
-
-For submission packaging and outstanding team-authored materials, use [Submission checklist](docs/SUBMISSION_CHECKLIST.md). Do not include API keys, runtime databases, real business documents, or virtual environments in the submission.
+The team report is submitted separately on Canvas and is not included in the current repository files. Review the [AI-use disclosure](docs/AI_USE_DISCLOSURE.md). 
