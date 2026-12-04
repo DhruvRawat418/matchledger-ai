@@ -82,6 +82,10 @@ The named `cases` volume retains uploaded documents and saved cases. Do not use 
 
 LangGraph coordinates the stages in Python; neither LangGraph Studio nor a LangSmith account is required. SQLite persists case revisions at the application level, not via node-level LangGraph checkpoints. See [Architecture](docs/ARCHITECTURE.md) and [Data contracts](docs/DATA_CONTRACTS.md).
 
+## Live Demo Run
+
+https://github.com/user-attachments/assets/367b477f-5f64-4d13-ad52-38c4a82be71f
+
 ## Verified results and limitations
 
 December 3 verification of the local integration changes:
