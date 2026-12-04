@@ -6,14 +6,14 @@ MatchLedger helps an accounts-payable reviewer compare a purchase order, an invo
 
 ## Start here
 
-The assembled project is on **`Dhruv-integration`**. Until the team merges the final version, clone this branch:
+The assembled project is on **`main`**. Clone the submission version:
 
 ```bash
-git clone --branch Dhruv-integration https://github.com/DhruvRawat418/matchledger-ai.git
+git clone --branch main https://github.com/DhruvRawat418/matchledger-ai.git
 cd matchledger-ai
 ```
 
-For an existing clone, save your local work before switching branches. The report remains a team-review draft; see the [submission checklist](docs/SUBMISSION_CHECKLIST.md) for outstanding submission items.
+For an existing clone, save your local work before switching branches. The report is submitted separately on Canvas; see the [submission checklist](docs/SUBMISSION_CHECKLIST.md) for outstanding submission items.
 
 ### 1. Run the bundled demo with Docker
 
@@ -128,7 +128,7 @@ Automated tests use scripted model replies and deterministic fixtures; passing t
 
 ## Report and submission materials
 
-Review the [eight-page report draft](docs/submission/MatchLedger_Report_Draft.pdf) or its [editable Word version](docs/submission/MatchLedger_Report_Draft.docx), plus the [AI-use disclosure](docs/AI_USE_DISCLOSURE.md). The team must confirm contributions and individual AI-tool details before submission. Each student still needs their own reflection; the [guide](docs/submission/INDIVIDUAL_REFLECTION_GUIDE.md) is not a completed personal statement.
+The team report is submitted separately on Canvas and is not included in the current repository files. Review the [AI-use disclosure](docs/AI_USE_DISCLOSURE.md). The team must confirm contributions and individual AI-tool details before submission. Each student still needs their own reflection; the [guide](docs/submission/INDIVIDUAL_REFLECTION_GUIDE.md) is not a completed personal statement.
 
 ## Project guide
 

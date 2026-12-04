@@ -2,17 +2,17 @@
 
 This checklist follows the instructor's Final Project rubric, not the earlier SilverFile tax assignment. The report is the primary place to make claims; code and recorded results should support them. All students must submit their individual component. The rubric recommends a 6–10-page report and 300–500 words per individual reflection.
 
-## Available in the local integration working tree
+## Repository deliverables
 
 - [x] Application code, synthetic inputs, automated tests and Docker configuration.
 - [x] Grader-oriented [README](../README.md), [Docker guide](DOCKER_QUICKSTART.md), and [dashboard scenarios](DASHBOARD_CHECKLIST.md).
 - [x] [Architecture](ARCHITECTURE.md) with actual AI and deterministic boundaries.
 - [x] [Verification record](FINAL_VERIFICATION.md) and raw December 3 evaluation evidence.
-- [x] Eight-page report draft: [PDF](submission/MatchLedger_Report_Draft.pdf), [editable Word](submission/MatchLedger_Report_Draft.docx), and [Markdown](submission/REPORT.md). Rendered and visually checked; team review is still required.
+- The report is reviewed by the team and submitted separately on Canvas; report files are excluded from the current repository files.
 - [x] [AI-use disclosure](AI_USE_DISCLOSURE.md), including confirmed integration assistance and the need for individual details.
 - [x] [Individual reflection guide](submission/INDIVIDUAL_REFLECTION_GUIDE.md).
 
-These checkmarks mean the material exists locally, not that it has been uploaded or accepted by the instructor.
+These checkmarks identify repository materials, not acceptance by the instructor.
 
 ## Team actions before submission
 
@@ -20,8 +20,8 @@ These checkmarks mean the material exists locally, not that it has been uploaded
 - [ ] Confirm each of the five students has prepared their own individual statement/reflection and submits it as instructed.
 - [ ] Supply the final presentation and narrated demonstration, or verified accessible links. Local silent clips do not substitute for an explained demonstration.
 - [ ] Complete the final visual dashboard check, recording the mode and case IDs. Another-machine Docker verification remains unconfirmed.
-- [ ] Commit and push the reviewed integration changes; verify the remote contains the intended files.
-- [ ] Merge the reviewed final integration branch into main, preserving contribution history. Update README branch instructions after the merge.
+- [x] Publish the integration code and documentation to GitHub.
+- [ ] Verify the final main branch and submission links before submitting on Canvas.
 - [ ] Verify every submission link from the grader's access perspective, then submit the requested materials through the course portal.
 
 ## Rubric to evidence map
