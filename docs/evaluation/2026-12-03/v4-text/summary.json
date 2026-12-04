@@ -1,0 +1,39 @@
+{
+  "model_id": "gpt-4.1-mini",
+  "prompt_version": "extract-v4",
+  "documents_scored": 26,
+  "documents_missing_files": 0,
+  "accuracy_overall": 0.9945,
+  "accuracy_by_field": {
+    "business_document_number": 1.0,
+    "currency": 1.0,
+    "description": 1.0,
+    "document_type": 1.0,
+    "line_count": 1.0,
+    "quantity": 1.0,
+    "sku": 1.0,
+    "supplier_id": 1.0,
+    "unit": 0.9574,
+    "unit_price": 1.0
+  },
+  "accuracy_by_document_type": {
+    "invoice": 0.9931,
+    "purchase_order": 1.0,
+    "receipt": 0.9917
+  },
+  "accuracy_by_layout": {
+    "classic": 1.0,
+    "compact": 0.9889
+  },
+  "valid_json_first_attempt_rate": 1.0,
+  "extraction_failure_rate": 0.0,
+  "needs_review_rate": 0.1923,
+  "silent_error_documents": 0,
+  "issue_counts": {
+    "unit_missing": 10
+  },
+  "latency_ms_median": 4595.4,
+  "latency_ms_p95": 7268.6,
+  "tokens_input": 120605,
+  "tokens_output": 5307
+}

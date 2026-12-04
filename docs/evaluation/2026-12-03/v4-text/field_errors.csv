@@ -1,0 +1,3 @@
+case_id,document_id,run,document_type,layout,line_id,field,expected,got
+case-002,case-002-rcv-3301,1,receipt,compact,1,unit,,lb
+case-002,case-002-inv-7781-r2,1,invoice,compact,1,unit,,lb

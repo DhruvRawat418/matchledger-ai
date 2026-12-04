@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*
+!.env.example
+outputs/
+uploads/
+*.sqlite*
+.DS_Store
+
+# Report submitted separately on Canvas; preserve local copies.
+/docs/submission/MatchLedger_Report_Draft.docx
+/docs/submission/MatchLedger_Report_Draft.pdf
+/docs/submission/REPORT.md

@@ -1,0 +1,18 @@
+case_id,document_id,run,document_type,layout,line_id,field,expected,got
+case-001,case-001-po-1001,1,purchase_order,classic,1,description,24-inch monitor,MON-24 24-inch monitor
+case-002,case-002-po-2001,1,purchase_order,compact,1,description,"Strawberry Banana Smoothie Mix, 2 lb","SBM-2LB Strawberry Banana Smoothie Mix, 2 lb"
+case-002,case-002-po-2001,1,purchase_order,compact,1,unit_price,8.50,850
+case-002,case-002-po-2001,1,purchase_order,compact,2,description,24in Monitor,MON-24 24in Monitor
+case-002,case-002-po-2001,1,purchase_order,compact,3,description,27in Monitor,MON-27 27in Monitor
+case-002,case-002-inv-7781-r1,1,invoice,compact,1,description,STRAWBERRY_BANANA_SB 2LB,STRAWBERRY BANANA SB 2LB
+case-002,case-002-inv-7781-r1,1,invoice,compact,1,unit,,8.50
+case-002,case-002-inv-7781-r1,1,invoice,compact,1,unit_price,8.50,
+case-002,case-002-inv-7781-r2,1,invoice,compact,1,unit,,8.50
+case-002,case-002-inv-7781-r2,1,invoice,compact,1,unit_price,8.50,
+case-102,case-102-inv-8201,1,invoice,compact,1,description,STRAWBERRY_BANANA_SB 2LB,STRAWBERRY BANANA SB 2LB
+case-102,case-102-inv-8201,1,invoice,compact,2,description,a4 copy-paper (500 Sheets) -NEW,a4 copy paper (500 Sheets) -NEW
+case-102,case-102-rcv-8201,1,receipt,compact,1,description,strawberry banana smoothie mix 2lb,strawberry banana smoothie mix 21b
+case-103,case-103-po-3003,1,purchase_order,classic,,business_document_number,PO-3003,
+case-103,case-103-inv-8301,1,invoice,classic,1,description,"Display, 24 in","Display, 24-in"
+case-104,case-104-po-3004,1,purchase_order,compact,,business_document_number,PO-3004,3004
+case-105,case-105-po-3005,1,purchase_order,classic,,business_document_number,PO-3005,

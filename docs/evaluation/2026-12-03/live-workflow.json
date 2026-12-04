@@ -1,0 +1,174 @@
+[
+  {
+    "source": "v4-live-resolution-dec03.json",
+    "case_id": "v4-live-resolution-dec03",
+    "revision": 1,
+    "status": "needs_correction",
+    "amounts": {
+      "currency": "USD",
+      "billed": "340.00",
+      "supported": "255.00",
+      "unsupported": "85.00",
+      "unbilled": "0"
+    },
+    "issues": []
+  },
+  {
+    "source": "v4-resolution-r2.json",
+    "case_id": "v4-live-resolution-dec03",
+    "revision": 2,
+    "status": "needs_correction",
+    "amounts": {
+      "currency": "USD",
+      "billed": "340.00",
+      "supported": "306.00",
+      "unsupported": "34.00",
+      "unbilled": "0"
+    },
+    "issues": []
+  },
+  {
+    "source": "v4-resolution-r3.json",
+    "case_id": "v4-live-resolution-dec03",
+    "revision": 3,
+    "status": "needs_correction",
+    "amounts": null,
+    "issues": [
+      {
+        "code": "missing_value",
+        "owner": "extract",
+        "error_type": null,
+        "document_id": "v4-live-resolution-dec03-po",
+        "text": "Document number not found; duplicate checks rely on it"
+      },
+      {
+        "code": "po_link_unresolved",
+        "owner": "extract",
+        "error_type": null,
+        "document_id": "v4-live-resolution-dec03-rcv-1",
+        "text": "Confirm the printed PO reference against the uploaded purchase order."
+      },
+      {
+        "code": "po_link_unresolved",
+        "owner": "extract",
+        "error_type": null,
+        "document_id": "v4-live-resolution-dec03-rcv-2",
+        "text": "Confirm the printed PO reference against the uploaded purchase order."
+      },
+      {
+        "code": "po_link_unresolved",
+        "owner": "extract",
+        "error_type": null,
+        "document_id": "v4-live-resolution-dec03-inv-2",
+        "text": "Confirm the printed PO reference against the uploaded purchase order."
+      }
+    ]
+  },
+  {
+    "source": "v4-resolution-retry.json",
+    "case_id": "v4-live-resolution-dec03",
+    "revision": 4,
+    "status": "needs_correction",
+    "amounts": null,
+    "issues": [
+      {
+        "code": "missing_value",
+        "owner": "extract",
+        "error_type": null,
+        "document_id": "v4-live-resolution-dec03-po",
+        "text": "Document number not found; duplicate checks rely on it"
+      },
+      {
+        "code": "po_link_unresolved",
+        "owner": "extract",
+        "error_type": null,
+        "document_id": "v4-live-resolution-dec03-rcv-1",
+        "text": "Confirm the printed PO reference against the uploaded purchase order."
+      },
+      {
+        "code": "po_link_unresolved",
+        "owner": "extract",
+        "error_type": null,
+        "document_id": "v4-live-resolution-dec03-rcv-2",
+        "text": "Confirm the printed PO reference against the uploaded purchase order."
+      },
+      {
+        "code": "po_link_unresolved",
+        "owner": "extract",
+        "error_type": null,
+        "document_id": "v4-live-resolution-dec03-inv-2",
+        "text": "Confirm the printed PO reference against the uploaded purchase order."
+      }
+    ]
+  },
+  {
+    "source": "v5-resolution-retry.json",
+    "case_id": "v4-live-resolution-dec03",
+    "revision": 5,
+    "status": "ready_for_human_review",
+    "amounts": {
+      "currency": "USD",
+      "billed": "306.00",
+      "supported": "306.00",
+      "unsupported": "0",
+      "unbilled": "0"
+    },
+    "issues": []
+  },
+  {
+    "source": "v5-live-clean-dec03.json",
+    "case_id": "v5-live-clean-dec03",
+    "revision": 1,
+    "status": "ready_for_human_review",
+    "amounts": {
+      "currency": "USD",
+      "billed": "512.50",
+      "supported": "512.50",
+      "unsupported": "0",
+      "unbilled": "0"
+    },
+    "issues": []
+  },
+  {
+    "source": "v5-live-resolution-dec03.json",
+    "case_id": "v5-live-resolution-dec03",
+    "revision": 1,
+    "status": "needs_correction",
+    "amounts": {
+      "currency": "USD",
+      "billed": "340.00",
+      "supported": "255.00",
+      "unsupported": "85.00",
+      "unbilled": "0"
+    },
+    "issues": []
+  },
+  {
+    "source": "v5-resolution-r2.json",
+    "case_id": "v5-live-resolution-dec03",
+    "revision": 2,
+    "status": "needs_correction",
+    "amounts": {
+      "currency": "USD",
+      "billed": "340.00",
+      "supported": "306.00",
+      "unsupported": "34.00",
+      "unbilled": "0"
+    },
+    "issues": []
+  },
+  {
+    "source": "v5-resolution-r3.json",
+    "case_id": "v5-live-resolution-dec03",
+    "revision": 3,
+    "status": "ready_for_human_review",
+    "amounts": {
+      "currency": "USD",
+      "billed": "306.00",
+      "supported": "306.00",
+      "unsupported": "0",
+      "unbilled": "0"
+    },
+    "issues": []
+  }
+]
