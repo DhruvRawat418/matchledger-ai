@@ -1,5 +1,7 @@
 # MatchLedger AI
 
+[![Tests](https://github.com/DhruvRawat418/matchledger-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/DhruvRawat418/matchledger-ai/actions/workflows/tests.yml)
+
 MatchLedger helps accounts payable teams answer a simple question before paying an invoice. **How much of the bill can we verify against the purchase order and delivery receipts?**
 
 A vision model reads the documents in live mode. Python checks line items and calculates the amounts. Reviewers can trace a discrepancy back to its source and see how a new receipt or corrected invoice changes the result. The final decision stays with a person.
