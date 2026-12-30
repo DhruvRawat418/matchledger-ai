@@ -2,7 +2,7 @@
 
 This is real LangGraph routing with synthetic extraction, matching and review.
 Reconciliation uses Matthew’s real deterministic engine through an adapter.
-No model API calls, OCR or report generation are implemented yet.
+This early example skips model calls, OCR and report generation. See the [current workflow](../README.md#architecture) for live extraction and dashboard review.
 
 ## Run it
 
